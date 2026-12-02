@@ -1,3 +1,6 @@
+sw2#show running-config
+Building configuration...
+
 Current configuration : 1334 bytes
 !
 version 15.0
