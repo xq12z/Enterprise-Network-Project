@@ -1,7 +1,7 @@
 r1#show running-config
 Building configuration...
 
-Current configuration : 1544 bytes
+Current configuration : 1693 bytes
 !
 version 15.1
 no service timestamps log datetime msec
@@ -34,6 +34,8 @@ no ipv6 cef
 !
 !
 !
+username netadmin privilege 15 secret <REDACTED>
+!
 !
 license udi pid CISCO2911/K9 sn FTX1524F9F6-
 !
@@ -47,6 +49,8 @@ license udi pid CISCO2911/K9 sn FTX1524F9F6-
 !
 !
 !
+ip ssh version 2
+ip domain-name enterprise.local
 !
 !
 spanning-tree mode pvst
@@ -112,7 +116,8 @@ line con 0
 line aux 0
 !
 line vty 0 4
- login
+ login local
+ transport input ssh
 !
 !
 !

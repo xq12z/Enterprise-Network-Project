@@ -150,3 +150,33 @@ An internal website is hosted on Server1 and accessible through its IP address a
 
 Core network implementation completed. Documentation and security enhancements are in progress.
 
+
+
+Completed Features
+
+\### Secure Remote Management (SSH)
+
+
+
+\- SSH Version 2 enabled on R1, SW1, and SW2.
+
+\- Local user authentication configured.
+
+\- RSA 1024-bit keys generated.
+
+\- Telnet access disabled on VTY lines.
+
+\- Dedicated Management VLAN 99 configured.
+
+\- Switch management IP addresses:
+
+&#x20; - SW1: `192.168.99.2`
+
+&#x20; - SW2: `192.168.99.3`
+
+\- SSH connectivity tested successfully from PC1 to all three devices.
+
+
+
+See \[SSH-Secure-Management.md](Documentation/SSH-Secure-Management.md) for configuration details and verification results.
+

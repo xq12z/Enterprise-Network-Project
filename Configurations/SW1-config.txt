@@ -1,7 +1,7 @@
 sw1#show running-config
 Building configuration...
 
-Current configuration : 1438 bytes
+Current configuration : 1693 bytes
 !
 version 15.0
 no service timestamps log datetime msec
@@ -12,6 +12,10 @@ hostname sw1
 !
 !
 !
+ip ssh version 2
+ip domain-name enterprise.local
+!
+username netadmin secret <REDACTED>
 !
 !
 !
@@ -86,15 +90,22 @@ interface Vlan1
  no ip address
  shutdown
 !
+interface Vlan99
+ ip address 192.168.99.2 255.255.255.0
+!
+ip default-gateway 192.168.99.1
+!
 !
 !
 !
 line con 0
 !
 line vty 0 4
- login
+ login local
+ transport input ssh
 line vty 5 15
- login
+ login local
+ transport input ssh
 !
 !
 !
