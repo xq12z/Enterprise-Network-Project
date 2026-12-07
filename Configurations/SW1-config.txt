@@ -1,7 +1,7 @@
 sw1#show running-config
 Building configuration...
 
-Current configuration : 1693 bytes
+Current configuration : 2824 bytes
 !
 version 15.0
 no service timestamps log datetime msec
@@ -15,7 +15,7 @@ hostname sw1
 ip ssh version 2
 ip domain-name enterprise.local
 !
-username netadmin secret <REDACTED>
+username netadmin REDACTED
 !
 !
 !
@@ -25,56 +25,107 @@ spanning-tree extend system-id
 interface FastEthernet0/1
  switchport access vlan 10
  switchport mode access
+ switchport port-security
+ switchport port-security mac-address sticky 
+ switchport port-security mac-address sticky 0060.5C9B.6000
 !
 interface FastEthernet0/2
  switchport access vlan 20
  switchport mode access
+ switchport port-security
+ switchport port-security mac-address sticky 
+ switchport port-security mac-address sticky 000A.41C8.4C27
 !
 interface FastEthernet0/3
  switchport access vlan 30
  switchport mode access
+ switchport port-security
+ switchport port-security mac-address sticky 
+ switchport port-security mac-address sticky 00D0.97C2.13B7
 !
 interface FastEthernet0/4
+ description UNUSED-PORT
+ shutdown
 !
 interface FastEthernet0/5
+ description UNUSED-PORT
+ shutdown
 !
 interface FastEthernet0/6
+ description UNUSED-PORT
+ shutdown
 !
 interface FastEthernet0/7
+ description UNUSED-PORT
+ shutdown
 !
 interface FastEthernet0/8
+ description UNUSED-PORT
+ shutdown
 !
 interface FastEthernet0/9
+ description UNUSED-PORT
+ shutdown
 !
 interface FastEthernet0/10
+ description UNUSED-PORT
+ shutdown
 !
 interface FastEthernet0/11
+ description UNUSED-PORT
+ shutdown
 !
 interface FastEthernet0/12
+ description UNUSED-PORT
+ shutdown
 !
 interface FastEthernet0/13
+ description UNUSED-PORT
+ shutdown
 !
 interface FastEthernet0/14
+ description UNUSED-PORT
+ shutdown
 !
 interface FastEthernet0/15
+ description UNUSED-PORT
+ shutdown
 !
 interface FastEthernet0/16
+ description UNUSED-PORT
+ shutdown
 !
 interface FastEthernet0/17
+ description UNUSED-PORT
+ shutdown
 !
 interface FastEthernet0/18
+ description UNUSED-PORT
+ shutdown
 !
 interface FastEthernet0/19
+ description UNUSED-PORT
+ shutdown
 !
 interface FastEthernet0/20
+ description UNUSED-PORT
+ shutdown
 !
 interface FastEthernet0/21
+ description UNUSED-PORT
+ shutdown
 !
 interface FastEthernet0/22
+ description UNUSED-PORT
+ shutdown
 !
 interface FastEthernet0/23
+ description UNUSED-PORT
+ shutdown
 !
 interface FastEthernet0/24
+ description UNUSED-PORT
+ shutdown
 !
 interface GigabitEthernet0/1
  switchport trunk native vlan 999
