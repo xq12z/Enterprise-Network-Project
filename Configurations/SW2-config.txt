@@ -1,154 +1,341 @@
+sw2#show running-config
+
+Building configuration...
+
+Current configuration : 2944 bytes
+
+!
 
 version 15.0
+
 no service timestamps log datetime msec
+
 no service timestamps debug datetime msec
+
 no service password-encryption
+
+!
 
 hostname sw2
 
+!
+
+!
+
+!
+
 ip ssh version 2
+
 ip domain-name enterprise.local
 
-username netadmin secret <REDACTED>
+!
+
+username netadmin secret <REDACTED>.
+
+!
+
+!
+
+ip dhcp snooping vlan 10,20
+
+no ip dhcp snooping information option
+
+ip dhcp snooping
+
+!
 
 spanning-tree mode pvst
+
 spanning-tree extend system-id
 
+!
+
 interface FastEthernet0/1
+
  switchport access vlan 10
+
  switchport mode access
+
  switchport port-security
+
+ switchport port-security mac-address sticky
+
  switchport port-security mac-address sticky 0000.0C18.7E31
 
+!
+
 interface FastEthernet0/2
+
  switchport access vlan 20
+
  switchport mode access
+
  switchport port-security
+
+ switchport port-security mac-address sticky
+
  switchport port-security mac-address sticky 00E0.F78A.2C10
 
+!
+
 interface FastEthernet0/3
+
  description UNUSED-PORT
+
  shutdown
+
+!
 
 interface FastEthernet0/4
+
  description UNUSED-PORT
+
  shutdown
+
+!
 
 interface FastEthernet0/5
+
  description UNUSED-PORT
+
  shutdown
+
+!
 
 interface FastEthernet0/6
+
  description UNUSED-PORT
+
  shutdown
+
+!
 
 interface FastEthernet0/7
+
  description UNUSED-PORT
+
  shutdown
+
+!
 
 interface FastEthernet0/8
+
  description UNUSED-PORT
+
  shutdown
+
+!
 
 interface FastEthernet0/9
+
  description UNUSED-PORT
+
  shutdown
+
+!
 
 interface FastEthernet0/10
+
  description UNUSED-PORT
+
  shutdown
+
+!
 
 interface FastEthernet0/11
+
  description UNUSED-PORT
+
  shutdown
+
+!
 
 interface FastEthernet0/12
+
  description UNUSED-PORT
+
  shutdown
+
+!
 
 interface FastEthernet0/13
+
  description UNUSED-PORT
+
  shutdown
+
+!
 
 interface FastEthernet0/14
+
  description UNUSED-PORT
+
  shutdown
+
+!
 
 interface FastEthernet0/15
+
  description UNUSED-PORT
+
  shutdown
+
+!
 
 interface FastEthernet0/16
+
  description UNUSED-PORT
+
  shutdown
+
+!
 
 interface FastEthernet0/17
+
  description UNUSED-PORT
+
  shutdown
+
+!
 
 interface FastEthernet0/18
+
  description UNUSED-PORT
+
  shutdown
+
+!
 
 interface FastEthernet0/19
+
  description UNUSED-PORT
+
  shutdown
+
+!
 
 interface FastEthernet0/20
+
  description UNUSED-PORT
+
  shutdown
+
+!
 
 interface FastEthernet0/21
+
  description UNUSED-PORT
+
  shutdown
+
+!
 
 interface FastEthernet0/22
+
  description UNUSED-PORT
+
  shutdown
+
+!
 
 interface FastEthernet0/23
+
  description UNUSED-PORT
+
  shutdown
+
+!
 
 interface FastEthernet0/24
+
  description UNUSED-PORT
+
  shutdown
+
+!
 
 interface GigabitEthernet0/1
-switchport access vlan 10
+
+ switchport access vlan 10
+
  switchport trunk native vlan 999
+
  switchport trunk allowed vlan 10,20,30,99,999
+
+ ip dhcp snooping trust
+
  switchport mode trunk
 
+!
+
 interface GigabitEthernet0/2
+
  description UNUSED-PORT
+
  switchport mode access
+
  shutdown
+
+!
 
 interface Vlan1
+
  no ip address
+
  shutdown
 
+!
+
 interface Vlan99
+
  ip address 192.168.99.3 255.255.255.0
+
+!
 
 ip default-gateway 192.168.99.1
 
+!
+
+!
+
+!
+
+!
+
 ip access-list standard SSH-MGMT-ACCESS
+
  permit 192.168.10.0 0.0.0.255
+
  permit 192.168.20.0 0.0.0.255
+
  deny any
 
 line con 0
 
+!
+
 line vty 0 4
+
  access-class SSH-MGMT-ACCESS in
+
  login local
+
  transport input ssh
 
 line vty 5 15
+
  access-class SSH-MGMT-ACCESS in
+
  login local
+
  transport input ssh
+
+!
+
+!
+
+!
+
+!
 
 end
